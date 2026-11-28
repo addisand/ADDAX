@@ -10,30 +10,35 @@ must preserve reviewed installation receipts, compatibility and removal safety.
 The inherited package provides scoped planning, compatible configured native
 workers, a specific Claude Code subscription adapter, worktree helpers and a
 local review/activity panel. This foundation adds offline-first upstream
-inspection and funding metadata. A separate [native provider/control foundation](NATIVE-BOUNDARY.md)
-implements fixture-tested transport and cooperative scheduling modules. It does
-not implement the ADDAX optimizer or activate a live provider portfolio.
+inspection and funding metadata. The [native provider/control foundation](NATIVE-BOUNDARY.md)
+supplies typed transport and cooperative scheduling. The recovered
+[composite engine](../engine/README.md) supplies the original optimization
+algorithms and an opt-in project CLI. Installation does not activate live routes.
 
-The confirmed direction is a native, advanced Darwin–Gödel optimization engine,
-not a renamed simple mutation wrapper. Its exact source, entrypoint, dependency
-set and licensing remain unresolved. No candidate implementation is declared to
-be that engine. Integration must preserve the recovered algorithm and establish
-conformance against its actual behavior before claiming it works in ADDAX.
+The engine identity is the recovered composite lineage: goal/critic,
+repository graph/packing, parent-aware structured mutation, triad crossover,
+archive/ancestry/Pareto, compiler genetic search and alternating A/B bootstrap.
+`engine/SOURCE_PROVENANCE.json` pins the verified snapshot and additional recovered
+components. Its clean port uses the copyright owner's current MIT authorization;
+the earlier private handoff itself granted no public license. Original-derived
+conformance and a synthetic sandboxed project exercise the port. Real-provider
+quality, representative gains and commercial parity remain unproven.
 
 The following sections define the target design. The native-boundary guide
-identifies the implemented subset and its limits; these are not live-provider,
-optimizer or performance claims.
+identifies the implemented subset and its limits; the research directions below
+do not establish live-provider quality or performance gains.
 
 ## Native engine and executor portfolio
 
-The recovered engine should become a first-class packaged module with a versioned
-contract. It proposes candidates from immutable parent/source/evidence identities;
+The recovered engine is a packaged module behind a versioned JSON boundary.
+It proposes candidates from immutable parent/source/evidence identities;
 the coordinator owns lifecycle, execution limits, cancellation and evidence.
 Keep the engine's search policy separate from provider access and host authority.
-Do not freeze a guessed engine API before recovering the actual source.
+The recovered operators are available through the Python package and bounded
+worker protocol; the project CLI keeps provider/runtime controls outside edits.
 
-A typed executor registry should distinguish Claude subscription, OpenAI native
-host and explicitly configured Qwen routes. Each executor declares capabilities
+A typed executor registry distinguishes Claude subscription, OpenAI native host
+and explicit OpenAI/Anthropic/Qwen HTTP routes. Each executor declares capabilities
 and implements readiness, execution, cancellation and evidence normalization.
 Assignments bind requested provider/model/route/effort, permissions and budget;
 results record observed route, model, usage and unavailable evidence separately.
@@ -103,14 +108,14 @@ SDK-caused skips, mocks and readiness metadata are not release acceptance. See
 
 ## Research candidates for reviewed intake
 
-These are research directions, not implemented ADDAX features or a substitute for
-recovering the exact advanced engine. Primary-source review on 28 November 2026
+These are research directions, not implemented ADDAX extensions or a substitute
+for validating the recovered engine. Primary-source review on 28 November 2026
 identified useful acceptance patterns:
 
 - [OpenEvolve releases](https://github.com/algorithmicsuperintelligence/openevolve/releases):
   investigate its Codex app-server subscription backend, failure-trace and model
   provenance reporting, varied deterministic parallel seeds, and rejection of
-  zero-candidate runs. When the real engine is admitted, generating/accepting no
+  zero-candidate runs. Generating/accepting no
   new candidate must not be reported as an optimization success by returning the
   unchanged seed.
 - [Darwin Gödel Machine](https://sakana.ai/dgm/): preserve diverse suboptimal
@@ -123,12 +128,13 @@ Any adoption requires pinned provenance/license review, an explicit hypothesis,
 isolated measurements and lead acceptance. No third-party engine code, new live
 provider or representative C++ profile is included by citing these sources.
 
-## First implementation boundary
+## Implemented boundary and next qualification
 
-After exact engine recovery and license review, begin with its conformance
-adapter, typed contracts, deterministic CLI/journal, mock executor registry,
-dependency/writer/resource leases and synthetic end-to-end checks. Exercise scope
-escape, contention, cancellation, crash recovery, hash mismatch and rejected
-promotion. Keep panel integration, real-provider qualification and profiled native
-kernels as distinct reviewed increments. Until then, engine interfaces and search
-logic remain unimplemented rather than represented by a working stub.
+The current bundle includes the recovered package, source admission, typed
+executors, bounded owned Python jobs, cooperative writer/model/benchmark leases,
+private attempt records and opt-in CLI. Original-derived tests and a real C
+fixture exercise generation, build/test rejection, crossover, compiler search,
+warmups, paired measurements and retained ancestry. All model replies in that
+workflow are explicit local protocol fixtures. Promotion remains a lead decision.
+Keep live-provider canaries, panel integration, cross-process recovery and any
+profile-justified native kernels as separately reviewed increments.
