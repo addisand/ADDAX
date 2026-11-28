@@ -26,6 +26,8 @@ test('selected ships plugin, marketplace, and vendored LICENSE files, and skips 
     'plugins/codex-on-crack/skills/crack/scripts/lib/vendor/smol-toml/LICENSE': 'bsd',
     'plugins/codex-on-crack/skills/crack/scripts/lib/vendor/smol-toml/index.js': 'x',
     '.agents/plugins/marketplace.json': '{}',
+    '.github/FUNDING.yml': 'github: [addisand]\n',
+    '.github/private.yml': 'not selected',
     '.agents/sessions/2026-09-21-note.md': 'private',
     '.agents/memory.md': 'private',
     'docs/superpowers/plans/plan.md': 'internal',
@@ -38,6 +40,7 @@ test('selected ships plugin, marketplace, and vendored LICENSE files, and skips 
   });
   assert.deepEqual(selected(root), [
     '.agents/plugins/marketplace.json',
+    '.github/FUNDING.yml',
     'README.md',
     'VERSION',
     'docs/BENCHMARK.md',
@@ -60,6 +63,16 @@ test('selected refuses a symlink inside the distribution', (t) => {
   const root = tree(t, { 'docs/real.md': 'r' });
   fs.symlinkSync(path.join(root, 'docs', 'real.md'), path.join(root, 'docs', 'link.md'));
   assert.throws(() => selected(root), /Symlink in distribution: docs\/link\.md/);
+});
+
+test('selected refuses symlink ancestors of funding leaves and selected trees', t => {
+  const external = tree(t, { 'FUNDING.yml': 'external payload', 'plugins/manifest.json': '{}' });
+  const root = tree(t, { 'README.md': 'public' });
+  fs.symlinkSync(external, path.join(root, '.github'));
+  assert.throws(() => selected(root), /Symlink in distribution: .github\/FUNDING.yml/);
+  fs.unlinkSync(path.join(root, '.github'));
+  fs.symlinkSync(external, path.join(root, '.agents'));
+  assert.throws(() => selected(root), /Symlink in distribution: .agents\/plugins/);
 });
 
 
