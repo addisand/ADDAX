@@ -1,4 +1,25 @@
-# Codex on Crack
+# ADDAX — development fork
+
+ADDAX is a public development fork of **Codex on Crack**, created by Ethan Rogers.
+The original attribution and MIT license are retained. Existing plugin names,
+versions and installation commands below still belong to the inherited package;
+this checkout is not a released ADDAX optimizer.
+
+The planned product combines a reusable advanced Darwin–Gödel optimizer with an
+explicit Claude/OpenAI/Qwen executor portfolio, bounded candidate parallelism and
+isolated evaluation. The exact advanced engine source and license are still being
+recovered. Engine integration, a live executor portfolio, production scheduling
+and performance improvements are **not qualified or demonstrated**. A standalone
+[provider/control foundation](docs/NATIVE-BOUNDARY.md) is tested with local fixtures;
+it does not supply the optimizer or activate live model routes.
+See the [product contract and roadmap](docs/ADDAX-ROADMAP.md).
+
+Available in this foundation: an [offline-first upstream check](docs/UPSTREAM.md)
+and [public funding information](docs/FUNDING.md). The repository's Sponsor link
+and public Sponsors profile are available; payment settlement remains untested. No donation or account action is performed
+by this repository's tools.
+
+## Inherited Codex on Crack workflow
 
 **Run your models together. Keep the work in Codex.**
 
