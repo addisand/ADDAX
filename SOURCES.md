@@ -62,3 +62,19 @@ bundled dependencies' licenses and notices as part of [contributor checks](CONTR
 ## Provenance
 
 The package contains original workflow instructions and Node utilities (Python in 1.x). Its design was informed by the public references above. Upstream projects are referenced, not bundled or relicensed.
+## ADDAX native composite engine
+
+The original optimizer is Andrew Addison's composite lineage, identified by the
+verified snapshot and additional compiler/comparison components recorded in
+[`engine/SOURCE_PROVENANCE.json`](engine/SOURCE_PROVENANCE.json). That file binds
+14 original code/sandbox sources and retained algorithm-definition hashes. The
+historical private handoff did not select a public license; the current port is
+distributed under the copyright owner's current MIT authorization in
+[`engine/LICENSE`](engine/LICENSE). Existing Ethan Rogers and vendored dependency
+notices remain unchanged.
+
+The port excludes unadapted host scripts, historical chat text, private experiment
+state, credentials and private patch artifacts. Public golden vectors and the C
+project/oracle are synthetic distributable fixtures. The optional xxHash wrapper
+is original integration glue; no external xxHash implementation or binary is
+included. Independently supplied benchmark projects retain their own notices.
