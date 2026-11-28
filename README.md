@@ -12,7 +12,9 @@ process parallelism and isolated evaluation. A synthetic C project exercises the
 whole workflow against a frozen external oracle. The mixed-provider proof uses
 local protocol fixtures; live model quality, representative gains and commercial
 parity remain unproven. No live route is activated by installation.
-See the [product contract and roadmap](docs/ADDAX-ROADMAP.md).
+See the [product contract and roadmap](docs/ADDAX-ROADMAP.md). Read the
+[engineering case study](docs/ENGINEERING-CASE-STUDY.md) for the methods, architecture
+and evidence at core qualification.
 
 Available in this foundation: an [offline-first upstream check](docs/UPSTREAM.md)
 and [public funding information](docs/FUNDING.md). The repository's Sponsor link
