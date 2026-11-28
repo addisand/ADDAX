@@ -1,0 +1,13 @@
+# Copyright (c) 2026 Andrew Addison. SPDX-License-Identifier: MIT
+# Explicit operator build only; the optimizer never pulls/builds an image.
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+ARG BASE_IMAGE
+ENV DEBIAN_FRONTEND=noninteractive
+RUN case "$BASE_IMAGE" in *@sha256:*) ;; *) exit 2 ;; esac \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends build-essential python3 cmake ninja-build git make time util-linux ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /home/sandbox /workspace
+WORKDIR /workspace
+CMD ["sleep", "infinity"]
