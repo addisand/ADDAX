@@ -1,0 +1,14 @@
+{
+  "files": {
+    "plugins/codex-on-crack/skills/crack/scripts/lib/external-lead.mjs": "e6cfde46f7b9812bbd7bbcddb4301f45eab5b6f0604be0c89d59877029215bf5",
+    "plugins/codex-on-crack/skills/crack/scripts/lib/io.mjs": "2bdc06d38d199d66098b15e534a4070b715dc00705958c0c0993cf2ec762b1a8",
+    "plugins/codex-on-crack/skills/crack/scripts/lib/lead-protocol.mjs": "d9275a84a019ff7e820fa9a6c9fc5d996fe1d77839688d1be031cb678ea139ef",
+    "plugins/codex-on-crack/skills/crack/scripts/lib/plan.mjs": "cdab3040452513700ec6804589c48db96afea17e6ee6c50ab25380b5cbb14dfa",
+    "scripts/native/bridges.mjs": "d01130506a471ce3360ed8e4d3a339c69717f4757a1569773b47b4b9b55af145",
+    "scripts/native/contracts.mjs": "c17d87b39b2070fc9ccbc1a12da890c482c4b0fcafe79aa79a036c8b365ea3d6",
+    "scripts/native/coordinator.mjs": "52ed445b485eb3ce3cf3679e6b8956c3481ba18a859596959452abe099c2cdf4",
+    "scripts/native/executors.mjs": "6745b3727d980ab31b4c5570b3063ce2a7bab279a4839d0ef5203ff88a9ea660"
+  },
+  "schema": 1,
+  "scope": "Reviewed Node provider/coordinator/host-permission boundary"
+}
