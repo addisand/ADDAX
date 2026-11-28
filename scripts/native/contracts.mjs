@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { admitCompositeEngine } from '../../engine/admission.mjs';
 
 export class BoundaryError extends Error {
   constructor(code) { super(code); this.code = code; }
@@ -32,6 +33,6 @@ export function freeze(value) {
 }
 export const snapshot = value => freeze(JSON.parse(canonical(value)));
 
-// Admission intentionally stays closed. This bundle supplies no engine or API
-// capable of declaring a recovered implementation trusted.
-export function admitEngine() { fail('engine_provenance_unbound'); }
+// Positive admission is limited to the pinned recovered composite and reviewed
+// port/controller bytes. Missing or altered provenance stays fail-closed.
+export function admitEngine(options = {}) { return admitCompositeEngine(options); }
