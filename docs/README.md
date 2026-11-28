@@ -1,5 +1,9 @@
 # Documentation
 
+- [ADDAX development contract and roadmap](ADDAX-ROADMAP.md)
+- [Fixture-tested native provider/control foundation](NATIVE-BOUNDARY.md)
+- [Inspect and stage original upstream changes](UPSTREAM.md)
+- [Optional funding and public readiness status](FUNDING.md)
 - [Install in Codex](../INSTALL-IN-CODEX.md)
 - [Upgrade from Astra Flash Orchestrator](UPGRADING.md)
 - [Choose models](MODEL-SELECTION.md)
