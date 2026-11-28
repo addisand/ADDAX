@@ -1,15 +1,16 @@
 # Native provider and control foundation
 
-This bundle implements standalone Node.js modules, exercised with synthetic local
-HTTP servers and bounded owned child processes. It is not an optimizer, a panel
-integration, a cross-process controller or live-provider qualification. Exact
-advanced-engine source and redistribution provenance remain unresolved;
-`admitEngine()` always rejects with `engine_provenance_unbound`.
+The Node provider/control modules are exercised with synthetic local HTTP servers
+and bounded owned child processes. The recovered [composite optimizer](../engine/README.md)
+now uses them through a native Python process bridge and opt-in project CLI.
+`admitEngine()` accepts only the pinned lineage, complete port inventory and
+reviewed Node boundary; missing or altered provenance fails closed.
 
-The earlier roadmap describes the complete product direction. Engine algorithms,
-search success, performance gains and new live routes are not demonstrated by
-these fixtures. No credentials, paid calls, model loads or service changes are
-needed for the tests.
+The roadmap describes the complete product direction. Original-algorithm
+conformance and a real sandboxed C workflow have separate engine checks. Live
+provider quality, representative optimization gains and cross-process controller
+coordination are not established by these fixtures. No credentials, paid calls,
+model loads or service changes are needed for the tests.
 
 ## Executor interface
 
