@@ -14,6 +14,7 @@ npm ci --prefix panel
 npm run build --prefix panel
 node scripts/release.mjs
 npm test
+npm run test:engine
 npm run test:legacy
 node scripts/release.mjs --check
 ```
@@ -37,6 +38,7 @@ add paid inference to automated tests or CI.
 | `panel/test/` | Panel security, protocol, host-bridge, and UI tests. |
 | `plugins/codex-on-crack-panel/` | Installable panel plugin and generated runtime. |
 | `scripts/` | Product install/doctor/undo and inventory/archive helpers. |
+| `engine/` | Recovered composite optimizer, explicit CLI, conformance fixtures and rootless probes. |
 | `tests/` | Core and packaging tests. |
 | `docs/` | Installation and product usage guides. |
 
@@ -44,6 +46,10 @@ Edit panel source, then rebuild; do not hand-edit generated server bundles.
 Add regression tests for behavior changes where they catch a meaningful failure.
 Report the problem, resulting behavior, checks actually run, and remaining limits.
 Separate real-client or provider evidence from mock/protocol tests.
+Engine changes require explicit review-time boundary/inventory rebinding before
+the root inventory is regenerated: `python3 engine/bind_boundary.py --write`,
+then `python3 engine/build_manifest.py --write`. Read-only checks omit `--write`.
+Never regenerate these inventories to hide an unexplained source mismatch.
 
 Keep credentials, logs, local catalogs, receipts, backups, and personal settings
 out of changes. Do not publish private implementation notes or repository history
