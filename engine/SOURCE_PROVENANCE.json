@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "copyright": "2026 Andrew Addison",
+  "license": "MIT (user-authorized reusable original engine)",
+  "source_snapshot_sha256": "2b39afb1c0d85416db7607f6ae7686d54d2062e6578f82cddf1831d189a2d430",
+  "sources": {
+    "tools/evo_goal.py": {
+      "sha256": "e8f045434a40fa111afe7be2a25154ac267731e9358c0b476502362bf0aed58e",
+      "ported_definitions": {
+        "GOAL_LIBRARY": "a77a5819479e8417083ab3df21ee65f36ee30df66a12797f805cf1b4bc11698c",
+        "ALIASES": "904e13703144e9697e020871fb7373ae2c90d10d2644b2271818a18ed98a4225",
+        "MEASURED_ALIASES": "f5bf928c54cc8dafb3d8cf68a463e57dabb5f10f84cdba47c351b34d58dba831",
+        "compile_goal": "84e8ca58c2c1bf8841e8c1edb73c969c6123a3bab02a5317fbe7c978d4656e2b",
+        "source_metrics": "f53aa69f346d57a657ff1a391e39646aafb8309e1746332f23b0a4924dafc8b0",
+        "call_name": "d636e13b3e8d46cc317600e070033db9e171c976aa536a3ce6bab10f154a00f8",
+        "deterministic_score": "d51393fc0143d99c5eae94c4a7d3326792df2eca429cfa1d063442be99a42d88"
+      }
+    },
+    "tools/repo_context.py": {
+      "sha256": "922cab471ecbf1c2a9787adba128cb276b31b257b2e93e3cd666cf74247eefa0",
+      "ported_definitions": {
+        "CODE_EXT": "7186e21161a639f7f527118d57543638f09fc8ae7046dad33762092413b3e2fe",
+        "SPECIAL": "f0cc3e54208970f661ce4aaaf99ac4f2ca4f8bba99c1fc7f48c8ca7a6b98c594",
+        "SKIP": "4747c0032735e8c00a75af78189ca5f9f2e3a622bea56a849bcd505494a821af",
+        "files": "2e3b9668f8553f2ed19d8d3d3095af364220fdc95266bb89f7f4a2ca5ace1269",
+        "local_deps": "d00ed0e2b5765258f349c800ac6c611120ab306c6ed0ab9e92b9c9e2757905cd",
+        "graph_path": "5b3755931ba904471a1dcb8c59a66576550c26f372a856d352d92aa762ba6fb1",
+        "graph": "42d2de3e3f1bd9b2d3140e3f0dc9f825507779dc1d499769cee9c3e9a20fb732",
+        "closure": "81ea26129a08ed64928ed8efb4e1841f4e484243159051b62645c1f84c89f3e2",
+        "pack_path": "9939b892d163bb3e88ec7d94142260c7fc42c1f33b02c01e8345a6894d57249b",
+        "pack": "7415e7bc02b3a610ffd58182a59438d4353ecdbfb61eaeb9a90c498d22bc0bb2"
+      }
+    },
+    "tools/compiler_autotune.py": {
+      "sha256": "fe6e061e215c53c16cd0347312958112f939a20a4958ffce7628e5e0d03a2130",
+      "ported_definitions": {
+        "GENES": "ef6b4342d9be6ddd5f393eaf051a2e30fa463f6f4ada57ee0067a989f58d7470",
+        "BASE": "ee888572f212ffab67b43606a9c3787dae9958d4a5da71c7edd0c554250aea25",
+        "flags": "624eee386eb801f9936eac3f294e78d9bb83ae66575ae71352119cd2e82a23e8",
+        "key": "ff3a67ea9a0b805736c3b2663efd9ba550d15ebf6232cb35251f5e1e766f537d",
+        "score": "25be36024baea72f13cfeef11447c6298f73a7fe3b9e927d6e0536e50ce9bd64",
+        "random_genome": "7c6a5fa62a3dc8eccd3bd62ceb4363626d70f1d59c3e297ab34405520df12b9e",
+        "crossover": "2dfa113fee1581899d511da41025a9e55f561baa8b656f3aadb02e8f87815024",
+        "mutate": "53514518bd813d3dd597800db9374d064cb2a9a4bfb05c126f3e8fb848c98bc5",
+        "evolve": "61f30993fc8844e6464e9caccf9c672ae0f9cd5aab9c28877497bd9f8ec388bc"
+      }
+    },
+    "tools/program_compare.py": {
+      "sha256": "47320738d12208df2dcfba0c56e96e3da4f4859a4db45d08602c0e8f5e905826",
+      "ported_definitions": {
+        "bootstrap_ratio": "159c9fcf55f7ddc13d07bcea7a76bad920d11b4f081ec8ed7332ae6670d65d1e",
+        "compare": "c0f36ec46acafc5f73762faea4b266af689082c0bb0b8f7ff03d7b01391a7fd8"
+      }
+    },
+    "tools/program_llm_mutator.py": {
+      "sha256": "20e7e306b71cb9a4d3c46409409f657907b8fc9ad9a5f218b1a2bafd41cb23b1",
+      "ported_definitions": {
+        "PROTECTED_PREFIXES": "cd72b6946341fd1a3622894990462a942ddebe561451f651292705d38cd44a24",
+        "safe_path": "0441bc0b97148d098b73e95b853afcf249f0d33a442534fbd2c176c945fadd7d",
+        "parse_edits": "713dbf0ce78c64cd5809a21a8a2a1d0506540cd7f8e1f57d428ab06bcbfaf8a5",
+        "apply_edits": "7e30175176a20671661861ed7d957923a0e558a0ff6283d7a831416aa7c68410",
+        "generate": "a7567af76faffc37d8cb742d9fc7f5a9b232cef8e6c868b7932f7ab1f43a517c"
+      }
+    },
+    "tools/evo_llm_mutator.py": {
+      "sha256": "7dd8c0560509cfb7d4cdb841892264fdbca6b3dda517377f067797e1f8405f20",
+      "ported_definitions": {
+        "clean_code": "bbb2555eb336754c87ae8e9093b357fff1d993acc9bb96f8d28e6437bbc9f576",
+        "generate": "699dd28aa211fdd5a159d11e34790a115af5f8b40885fada7e8c12669b0d2469"
+      }
+    },
+    "tools/evo_triad.py": {
+      "sha256": "1536a1c39d89206942cd87de726f76e99149dffd22a336f7560572f11854a2b5",
+      "ported_definitions": {
+        "evaluate_goal": "ada47839048d34c19f684cc21f5492b4818ef5ffee80c1a8733c70c15cef0bb4",
+        "generate": "71bb8597fcaeb979dbc5a6e987776b6996d7e7e78f720a1922fce7fc38523b53",
+        "crossover": "8fb2dc0794fa1defaf1c096e4898678737f63e20f8fe660ef17d2bf3e7b5588e"
+      }
+    },
+    "tools/evo_optimizer.py": {
+      "sha256": "877e80ccd473e7734730e15d18ae15927094daefcc30da472373f30bc8604148",
+      "ported_definitions": {
+        "_cmd_ok": "eb719b1d8575fa8d624baf38e966f7a3eb9d2a1b997cdb93a6ec418e4a93fdd1",
+        "_objectives": "940ba68ed29f3dc932e2265bd4498b62fc90836257f3be7ebed4f64601666243",
+        "pareto": "4de28e0c4013c913ad2dfcb70238efe493283dde1b44d574bc7ac63fcfc307cc",
+        "history": "a4270f4f51152a93a92f574d6d02be306f087202a04691994564df9266a570a9"
+      }
+    },
+    "tools/program_optimizer.py": {
+      "sha256": "4488d7af26520eb4b1beb8d6eb9d9d9c68410d13f55b4d2d9b61daf5e1c8473e",
+      "ported_definitions": {
+        "safe_env": "16f440c4e94ae7bc38d2e9b0a2f07495474298f7d93991d81516826ea59cd779",
+        "timed": "43dbe3f7c2c545222d115c85065606f5ed2d96f401646c10275049ee86838252",
+        "run_many": "1d61355db83c2c258ef941b32cde79a5f6f13c828723a159e37e31046d978f7d",
+        "artifact_metrics": "08ba46b15d61ad748355e4488110afcccf63f7f7b21a197e95bf6b5816c4c25e",
+        "evaluate": "c9e7a6e29b9f8deb0f8a42299225da63da89d8a03ff314b8bd7c1111c801fd1d"
+      }
+    },
+    "tools/git_workbench.py": {
+      "sha256": "5c744f91314d27cffd6cc624d4691d2d4860d14a364f849c1025a36f82cf8b12"
+    },
+    "tools/optimizer_sandbox.py": {
+      "sha256": "a07a2c232677b4d843de10ee25ff6c9ae8f814fb733f8128766a7aa5789d89d9"
+    },
+    "tools/xxhash_bench_wrapper.py": {
+      "sha256": "d9b68f66a07507b953b211140648bc38a7d1bf3f68d663f3dd0f1abc9cc50652"
+    },
+    "sandbox/optimizer/Containerfile": {
+      "sha256": "5782a3805ce268fe2cd92084bd74f27a96c455674e784fd0a79fe32e49c6de00"
+    },
+    "sandbox/optimizer/ol-run.py": {
+      "sha256": "59ff08af7b2f89b59c11c14881723ba05cb721ef4fb3adeb242cc1b249ba1cca"
+    }
+  },
+  "scope": "Composite engine algorithms; private paths, runtime state, credentials and historical chat text excluded.",
+  "third_party_code_included": false
+}
