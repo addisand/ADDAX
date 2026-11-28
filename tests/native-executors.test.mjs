@@ -151,7 +151,8 @@ test('typed configuration rejects ambiguous routes/credentials/authority and nev
   const local = new ExecutorRegistry([route(f.baseUrl, 'qwen-chat', { credentialEnv: null })], { env: {} });
   f.set(response('qwen-chat')); assert.equal((await local.execute('route', input)).status, 'completed'); assert.equal(f.received.at(-1).headers.authorization, undefined);
   await assert.rejects(local.execute('route', { ...input, outputSchema: { type: 'string' } }), e => e.code === 'unsupported_capability');
-  assert.throws(admitEngine, e => e.code === 'engine_provenance_unbound');
+  assert.equal(admitEngine().engineId, 'addax-composite-20260916');
+  assert.throws(() => admitEngine({ root: '/nonexistent-addax-engine' }), e => e.code === 'engine_provenance_unbound');
 });
 
 test('explicit host bridges preserve native/subscription boundary and strict Claude model', async () => {
