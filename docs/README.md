@@ -1,5 +1,6 @@
 # Documentation
 
+- [ADDAX engineering case study: methods, architecture and evidence](ENGINEERING-CASE-STUDY.md)
 - [ADDAX development contract and roadmap](ADDAX-ROADMAP.md)
 - [Use the native composite optimizer and CLI](../engine/README.md)
 - [Fixture-tested native provider/control foundation](NATIVE-BOUNDARY.md)
