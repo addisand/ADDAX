@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT_FILES = ['README.md', 'LICENSE', 'VERSION', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'SOURCES.md',
   'INSTALL-IN-CODEX.md', 'INSTALL-IN-OPENCODE.md', '.gitignore', 'package.json', '.github/FUNDING.yml'];
-const TREES = ['plugins', 'panel', 'docs', 'examples', 'tests', 'scripts', 'legacy', '.agents/plugins'];
+const TREES = ['plugins', 'panel', 'docs', 'examples', 'tests', 'scripts', 'legacy', '.agents/plugins', 'engine'];
 const SUFFIXES = new Set(['.md', '.mjs', '.js', '.json', '.yaml', '.svg', '.toml', '.html', '.css', '.jpg', '.gif', '.py', '.sha256']);
 // Internal design notes stay in the working tree but are not part of a release.
 const EXCLUDED_DIRS = new Set(['docs/superpowers', 'docs/agent-work']);
@@ -36,7 +36,7 @@ export function selected(root = ROOT) {
     }
     const base = path.basename(rel);
     if (EXCLUDED_NAMES.has(base) || base.includes('.before-')) return;
-    if (SUFFIXES.has(path.extname(base)) || ['LICENSE', 'VERSION', '.gitignore'].includes(base)) files.push(rel);
+    if (SUFFIXES.has(path.extname(base)) || (rel.startsWith('engine/') && (['.c', '.h'].includes(path.extname(base)) || base === 'Containerfile')) || ['LICENSE', 'VERSION', '.gitignore'].includes(base)) files.push(rel);
   };
   for (const tree of TREES) if (fs.existsSync(path.join(root, tree))) walk(tree);
   for (const file of files) refuseSymlinks(file);
