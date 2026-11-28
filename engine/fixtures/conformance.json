@@ -1,0 +1,688 @@
+{
+  "bootstrap": {
+    "a": [
+      0.12,
+      0.123,
+      0.121,
+      0.119,
+      0.122
+    ],
+    "b": [
+      0.1,
+      0.101,
+      0.102,
+      0.099,
+      0.103
+    ],
+    "n": 4000,
+    "result": [
+      1.198019801980198,
+      1.1666666666666667,
+      1.23
+    ]
+  },
+  "compiler": {
+    "children": [
+      {
+        "cpu": "-march=native",
+        "lto": "-flto",
+        "misc": "",
+        "opt": "-O3"
+      },
+      {
+        "cpu": "-march=native",
+        "lto": "-flto",
+        "misc": "",
+        "opt": "-O3"
+      },
+      {
+        "cpu": "-march=native",
+        "lto": "",
+        "misc": "",
+        "opt": "-Ofast"
+      },
+      {
+        "cpu": "",
+        "lto": "",
+        "misc": "-fno-plt",
+        "opt": "-O2"
+      },
+      {
+        "cpu": "",
+        "lto": "-flto",
+        "misc": "",
+        "opt": "-O3"
+      },
+      {
+        "cpu": "-march=native",
+        "lto": "-flto",
+        "misc": "-fno-plt",
+        "opt": "-Ofast"
+      },
+      {
+        "cpu": "-march=native",
+        "lto": "",
+        "misc": "",
+        "opt": "-Ofast"
+      },
+      {
+        "cpu": "",
+        "lto": "-flto",
+        "misc": "",
+        "opt": "-Ofast"
+      }
+    ],
+    "flags": [
+      "-Ofast -march=native  -std=c11 -Wall -Wextra -Werror",
+      "-O3 -march=native -flto -fno-plt -std=c11 -Wall -Wextra -Werror",
+      "-O3 -march=native  -std=c11 -Wall -Wextra -Werror",
+      "-O2 -march=native -fno-plt -std=c11 -Wall -Wextra -Werror",
+      "-O2  -std=c11 -Wall -Wextra -Werror",
+      "-O2 -flto -fno-plt -std=c11 -Wall -Wextra -Werror",
+      "-Ofast -march=native  -std=c11 -Wall -Wextra -Werror",
+      "-Ofast -flto -std=c11 -Wall -Wextra -Werror",
+      "-O2 -flto -fno-plt -std=c11 -Wall -Wextra -Werror",
+      "-Ofast -march=native  -std=c11 -Wall -Wextra -Werror",
+      "-O3 -march=native -flto -fno-plt -std=c11 -Wall -Wextra -Werror",
+      "-O2 -march=native -flto -std=c11 -Wall -Wextra -Werror"
+    ],
+    "genomes": [
+      {
+        "cpu": "-march=native",
+        "lto": "",
+        "misc": "",
+        "opt": "-Ofast"
+      },
+      {
+        "cpu": "-march=native",
+        "lto": "-flto",
+        "misc": "-fno-plt",
+        "opt": "-O3"
+      },
+      {
+        "cpu": "-march=native",
+        "lto": "",
+        "misc": "",
+        "opt": "-O3"
+      },
+      {
+        "cpu": "-march=native",
+        "lto": "",
+        "misc": "-fno-plt",
+        "opt": "-O2"
+      },
+      {
+        "cpu": "",
+        "lto": "",
+        "misc": "",
+        "opt": "-O2"
+      },
+      {
+        "cpu": "",
+        "lto": "-flto",
+        "misc": "-fno-plt",
+        "opt": "-O2"
+      },
+      {
+        "cpu": "-march=native",
+        "lto": "",
+        "misc": "",
+        "opt": "-Ofast"
+      },
+      {
+        "cpu": "",
+        "lto": "-flto",
+        "misc": "",
+        "opt": "-Ofast"
+      },
+      {
+        "cpu": "",
+        "lto": "-flto",
+        "misc": "-fno-plt",
+        "opt": "-O2"
+      },
+      {
+        "cpu": "-march=native",
+        "lto": "",
+        "misc": "",
+        "opt": "-Ofast"
+      },
+      {
+        "cpu": "-march=native",
+        "lto": "-flto",
+        "misc": "-fno-plt",
+        "opt": "-O3"
+      },
+      {
+        "cpu": "-march=native",
+        "lto": "-flto",
+        "misc": "",
+        "opt": "-O2"
+      }
+    ],
+    "seed": 68
+  },
+  "compiler_evolution": {
+    "generations": 3,
+    "population": 8,
+    "repeats": 5,
+    "result": {
+      "best": {
+        "generation": 0,
+        "genome": {
+          "cpu": "",
+          "lto": "",
+          "misc": "",
+          "opt": "-O2"
+        },
+        "id": "0:-O2,,,",
+        "metrics": {
+          "artifact_bytes_total": 2048,
+          "max_rss_kib_median": 1024,
+          "wall_seconds_median": 1.0
+        },
+        "status": "succeeded"
+      },
+      "evaluated": 24,
+      "generations": 3,
+      "history": [
+        {
+          "generation": 0,
+          "genome": {
+            "cpu": "-march=native",
+            "lto": "",
+            "misc": "",
+            "opt": "-Ofast"
+          },
+          "id": "0:-Ofast,-march=native,,",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.21
+          },
+          "status": "test_failed"
+        },
+        {
+          "generation": 0,
+          "genome": {
+            "cpu": "-march=native",
+            "lto": "-flto",
+            "misc": "-fno-plt",
+            "opt": "-O3"
+          },
+          "id": "0:-O3,-march=native,-flto,-fno-plt",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.111
+          },
+          "status": "succeeded"
+        },
+        {
+          "generation": 0,
+          "genome": {
+            "cpu": "-march=native",
+            "lto": "",
+            "misc": "",
+            "opt": "-O3"
+          },
+          "id": "0:-O3,-march=native,,",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.11
+          },
+          "status": "succeeded"
+        },
+        {
+          "generation": 0,
+          "genome": {
+            "cpu": "-march=native",
+            "lto": "",
+            "misc": "-fno-plt",
+            "opt": "-O2"
+          },
+          "id": "0:-O2,-march=native,,-fno-plt",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.01
+          },
+          "status": "succeeded"
+        },
+        {
+          "generation": 0,
+          "genome": {
+            "cpu": "",
+            "lto": "",
+            "misc": "",
+            "opt": "-O2"
+          },
+          "id": "0:-O2,,,",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.0
+          },
+          "status": "succeeded"
+        },
+        {
+          "generation": 0,
+          "genome": {
+            "cpu": "",
+            "lto": "-flto",
+            "misc": "-fno-plt",
+            "opt": "-O2"
+          },
+          "id": "0:-O2,,-flto,-fno-plt",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.001
+          },
+          "status": "succeeded"
+        },
+        {
+          "generation": 0,
+          "genome": {
+            "cpu": "",
+            "lto": "-flto",
+            "misc": "",
+            "opt": "-Ofast"
+          },
+          "id": "0:-Ofast,,-flto,",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.2009999999999998
+          },
+          "status": "test_failed"
+        },
+        {
+          "generation": 0,
+          "genome": {
+            "cpu": "-march=native",
+            "lto": "-flto",
+            "misc": "",
+            "opt": "-O2"
+          },
+          "id": "0:-O2,-march=native,-flto,",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.011
+          },
+          "status": "succeeded"
+        },
+        {
+          "generation": 1,
+          "genome": {
+            "cpu": "",
+            "lto": "",
+            "misc": "",
+            "opt": "-O2"
+          },
+          "id": "1:-O2,,,",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.0
+          },
+          "status": "succeeded"
+        },
+        {
+          "generation": 1,
+          "genome": {
+            "cpu": "",
+            "lto": "",
+            "misc": "",
+            "opt": "-Ofast"
+          },
+          "id": "1:-Ofast,,,",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.2
+          },
+          "status": "test_failed"
+        },
+        {
+          "generation": 1,
+          "genome": {
+            "cpu": "-march=native",
+            "lto": "-flto",
+            "misc": "",
+            "opt": "-O2"
+          },
+          "id": "1:-O2,-march=native,-flto,",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.011
+          },
+          "status": "succeeded"
+        },
+        {
+          "generation": 1,
+          "genome": {
+            "cpu": "",
+            "lto": "",
+            "misc": "",
+            "opt": "-O3"
+          },
+          "id": "1:-O3,,,",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.1
+          },
+          "status": "succeeded"
+        },
+        {
+          "generation": 1,
+          "genome": {
+            "cpu": "-march=native",
+            "lto": "-flto",
+            "misc": "",
+            "opt": "-O3"
+          },
+          "id": "1:-O3,-march=native,-flto,",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.111
+          },
+          "status": "succeeded"
+        },
+        {
+          "generation": 1,
+          "genome": {
+            "cpu": "",
+            "lto": "",
+            "misc": "-fno-plt",
+            "opt": "-O2"
+          },
+          "id": "1:-O2,,,-fno-plt",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.0
+          },
+          "status": "succeeded"
+        },
+        {
+          "generation": 1,
+          "genome": {
+            "cpu": "-march=native",
+            "lto": "",
+            "misc": "",
+            "opt": "-O2"
+          },
+          "id": "1:-O2,-march=native,,",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.01
+          },
+          "status": "succeeded"
+        },
+        {
+          "generation": 1,
+          "genome": {
+            "cpu": "",
+            "lto": "-flto",
+            "misc": "",
+            "opt": "-O2"
+          },
+          "id": "1:-O2,,-flto,",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.001
+          },
+          "status": "succeeded"
+        },
+        {
+          "generation": 2,
+          "genome": {
+            "cpu": "",
+            "lto": "",
+            "misc": "",
+            "opt": "-O2"
+          },
+          "id": "2:-O2,,,",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.0
+          },
+          "status": "succeeded"
+        },
+        {
+          "generation": 2,
+          "genome": {
+            "cpu": "-march=native",
+            "lto": "",
+            "misc": "",
+            "opt": "-O2"
+          },
+          "id": "2:-O2,-march=native,,",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.01
+          },
+          "status": "succeeded"
+        },
+        {
+          "generation": 2,
+          "genome": {
+            "cpu": "",
+            "lto": "-flto",
+            "misc": "",
+            "opt": "-O2"
+          },
+          "id": "2:-O2,,-flto,",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.001
+          },
+          "status": "succeeded"
+        },
+        {
+          "generation": 2,
+          "genome": {
+            "cpu": "",
+            "lto": "",
+            "misc": "-fno-plt",
+            "opt": "-Ofast"
+          },
+          "id": "2:-Ofast,,,-fno-plt",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.2
+          },
+          "status": "test_failed"
+        },
+        {
+          "generation": 2,
+          "genome": {
+            "cpu": "",
+            "lto": "",
+            "misc": "-fno-plt",
+            "opt": "-O2"
+          },
+          "id": "2:-O2,,,-fno-plt",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.0
+          },
+          "status": "succeeded"
+        },
+        {
+          "generation": 2,
+          "genome": {
+            "cpu": "-march=native",
+            "lto": "-flto",
+            "misc": "",
+            "opt": "-O2"
+          },
+          "id": "2:-O2,-march=native,-flto,",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.011
+          },
+          "status": "succeeded"
+        },
+        {
+          "generation": 2,
+          "genome": {
+            "cpu": "-march=native",
+            "lto": "",
+            "misc": "-fno-plt",
+            "opt": "-O2"
+          },
+          "id": "2:-O2,-march=native,,-fno-plt",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.01
+          },
+          "status": "succeeded"
+        },
+        {
+          "generation": 2,
+          "genome": {
+            "cpu": "",
+            "lto": "-flto",
+            "misc": "-fno-plt",
+            "opt": "-O2"
+          },
+          "id": "2:-O2,,-flto,-fno-plt",
+          "metrics": {
+            "artifact_bytes_total": 2048,
+            "max_rss_kib_median": 1024,
+            "wall_seconds_median": 1.001
+          },
+          "status": "succeeded"
+        }
+      ],
+      "population": 8,
+      "repo_id": "fixture",
+      "schema": 1
+    },
+    "seed": 68
+  },
+  "goal": {
+    "code": "def f(x: int) -> int:\n    \"\"\"Return a value.\"\"\"\n    if x < 0:\n        raise ValueError(\"negative\")\n    return x + 1\n",
+    "compiled": {
+      "dimensions": [
+        "security",
+        "maintainability"
+      ],
+      "goal": "Make this faster, safer and maintainable",
+      "goal_sha256": "1e5da3a7010128dc8d5cc85b89d8a702b160e0aad5c8cca080e4683a390b20db",
+      "library": {
+        "maintainability": {
+          "signals": [
+            "max_function_lines",
+            "function_count",
+            "docstrings",
+            "type_hints"
+          ],
+          "weights": {
+            "docstrings": 0.3,
+            "max_function_lines": -0.05,
+            "type_hints": 0.2
+          }
+        },
+        "security": {
+          "signals": [
+            "dangerous_calls",
+            "shell_true",
+            "broad_except"
+          ],
+          "weights": {
+            "broad_except": -1,
+            "dangerous_calls": -4,
+            "shell_true": -4
+          }
+        }
+      },
+      "measured_objectives": [
+        {
+          "goal": "min",
+          "metric": "wall_seconds_median"
+        },
+        {
+          "goal": "max",
+          "metric": "throughput"
+        }
+      ],
+      "schema": 2
+    },
+    "metrics": {
+      "bare_except": 0,
+      "broad_except": 0,
+      "comment_lines": 0,
+      "dangerous_calls": 0,
+      "docstrings": 1,
+      "function_count": 1,
+      "global_writes": 0,
+      "locks": 0,
+      "logging_calls": 0,
+      "max_function_lines": 5,
+      "platform_specific": 0,
+      "raise_count": 1,
+      "shell_true": 0,
+      "sleep_calls": 0,
+      "syntax_ok": true,
+      "type_hints": 2,
+      "validation_checks": 0
+    },
+    "score": {
+      "dimensions": {
+        "maintainability": 5.45,
+        "security": 5.0
+      },
+      "metrics": {
+        "bare_except": 0,
+        "broad_except": 0,
+        "comment_lines": 0,
+        "dangerous_calls": 0,
+        "docstrings": 1,
+        "function_count": 1,
+        "global_writes": 0,
+        "locks": 0,
+        "logging_calls": 0,
+        "max_function_lines": 5,
+        "platform_specific": 0,
+        "raise_count": 1,
+        "shell_true": 0,
+        "sleep_calls": 0,
+        "syntax_ok": true,
+        "type_hints": 2,
+        "validation_checks": 0
+      },
+      "total": 5.225
+    },
+    "text": "Make this faster, safer and maintainable"
+  },
+  "origin": "Golden outputs of pinned original algorithm definitions; synthetic inputs only.",
+  "parent_materialized": {
+    "changed_files": [
+      "sum.c"
+    ],
+    "context_files": [
+      "sum.c"
+    ],
+    "patch": "diff --git a/sum.c b/sum.c\nindex e872c13..e35ae97 100644\n--- a/sum.c\n+++ b/sum.c\n@@ -1,2 +1,2 @@\n-/* base */\n-int sum(int n) { return n + n; }\n+/* inherited parent */\n+int sum(int n) { return n << 1; }\n",
+    "patch_sha256": "88b32d49c0f19419e2faabba7ea251d62fabb7fe8310a83ae7bc98325ff05d23",
+    "protocol": "structured-edits-v2-parent-materialized"
+  },
+  "schema": 1
+}
