@@ -1,6 +1,7 @@
 # Documentation
 
 - [ADDAX development contract and roadmap](ADDAX-ROADMAP.md)
+- [Use the native composite optimizer and CLI](../engine/README.md)
 - [Fixture-tested native provider/control foundation](NATIVE-BOUNDARY.md)
 - [Inspect and stage original upstream changes](UPSTREAM.md)
 - [Optional funding and public readiness status](FUNDING.md)
