@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT_FILES = ['README.md', 'LICENSE', 'VERSION', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'SOURCES.md',
-  'INSTALL-IN-CODEX.md', 'INSTALL-IN-OPENCODE.md', '.gitignore', 'package.json'];
+  'INSTALL-IN-CODEX.md', 'INSTALL-IN-OPENCODE.md', '.gitignore', 'package.json', '.github/FUNDING.yml'];
 const TREES = ['plugins', 'panel', 'docs', 'examples', 'tests', 'scripts', 'legacy', '.agents/plugins'];
 const SUFFIXES = new Set(['.md', '.mjs', '.js', '.json', '.yaml', '.svg', '.toml', '.html', '.css', '.jpg', '.gif', '.py', '.sha256']);
 // Internal design notes stay in the working tree but are not part of a release.
@@ -17,8 +17,16 @@ const EXCLUDED_DIRS = new Set(['docs/superpowers', 'docs/agent-work']);
 const EXCLUDED_NAMES = new Set(['.DS_Store', 'routing.json', 'receipt.json', 'auth.json']);
 
 export function selected(root = ROOT) {
+  const refuseSymlinks = rel => {
+    let current = root;
+    for (const component of rel.split('/')) {
+      current = path.join(current, component);
+      if (fs.lstatSync(current).isSymbolicLink()) throw new Error(`Symlink in distribution: ${rel}`);
+    }
+  };
   const files = ROOT_FILES.filter((file) => fs.existsSync(path.join(root, file)));
   const walk = (rel) => {
+    refuseSymlinks(rel);
     const stat = fs.lstatSync(path.join(root, rel));
     if (stat.isSymbolicLink()) throw new Error(`Symlink in distribution: ${rel}`);
     if (stat.isDirectory()) {
@@ -31,7 +39,7 @@ export function selected(root = ROOT) {
     if (SUFFIXES.has(path.extname(base)) || ['LICENSE', 'VERSION', '.gitignore'].includes(base)) files.push(rel);
   };
   for (const tree of TREES) if (fs.existsSync(path.join(root, tree))) walk(tree);
-  for (const file of files) if (fs.lstatSync(path.join(root, file)).isSymbolicLink()) throw new Error(`Symlink in distribution: ${file}`);
+  for (const file of files) refuseSymlinks(file);
   return [...new Set(files)].sort();
 }
 
