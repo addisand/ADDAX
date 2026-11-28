@@ -12,6 +12,8 @@ provider quality, representative optimization gains and cross-process controller
 coordination are not established by these fixtures. No credentials, paid calls,
 model loads or service changes are needed for the tests.
 
+`createNativeHostBridge` currently specializes in inherited Claude subscription-led assignment validation; Codex-led OpenAI host execution can use the explicit trusted `ExecutorRegistry` callback seam, with dispatch, permissions and observed-route evidence supplied by the host.
+
 ## Executor interface
 
 `scripts/native/executors.mjs` exports `ExecutorRegistry(routes, {env, bridges})`,
@@ -121,6 +123,13 @@ processes and do not inspect or preempt external production/benchmark workloads.
 A caller must preflight route/auth/budget and external workload availability
 before preparing worktrees or launching real work. There is no security sandbox,
 global machine scheduler, durable lease recovery or automatic model loading.
+
+## Experiment state identity
+
+Experiment state is bound to the complete port inventory. This publication normalizes
+the benchmark wrapper's final newline and therefore has a new byte identity; use a
+fresh private state directory. Existing experiment archives and locks are neither
+migrated nor cleared. The original qualification evidence retains its original hashes.
 
 ## Source contracts and verification
 
