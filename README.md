@@ -5,13 +5,13 @@ The original attribution and MIT license are retained. Existing plugin names,
 versions and installation commands below still belong to the inherited package;
 this checkout is not a released ADDAX optimizer.
 
-The planned product combines a reusable advanced Darwin–Gödel optimizer with an
-explicit Claude/OpenAI/Qwen executor portfolio, bounded candidate parallelism and
-isolated evaluation. The exact advanced engine source and license are still being
-recovered. Engine integration, a live executor portfolio, production scheduling
-and performance improvements are **not qualified or demonstrated**. A standalone
-[provider/control foundation](docs/NATIVE-BOUNDARY.md) is tested with local fixtures;
-it does not supply the optimizer or activate live model routes.
+The recovered composite Darwin–Gödel optimizer is now a native
+[Python package and opt-in CLI](engine/README.md), with original-derived
+conformance checks, explicit Claude/OpenAI/Qwen executor bindings, bounded Python
+process parallelism and isolated evaluation. A synthetic C project exercises the
+whole workflow against a frozen external oracle. The mixed-provider proof uses
+local protocol fixtures; live model quality, representative gains and commercial
+parity remain unproven. No live route is activated by installation.
 See the [product contract and roadmap](docs/ADDAX-ROADMAP.md).
 
 Available in this foundation: an [offline-first upstream check](docs/UPSTREAM.md)
@@ -160,3 +160,5 @@ Use one active orchestration policy per task.
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Sources](SOURCES.md)
 
 MIT licensed. Not affiliated with OpenAI, Anthropic, or DeepSeek.
+
+Retain the complete ADDAX checkout or distribution archive for the optimizer CLI/API; installing the inherited Codex skills alone does not install or activate the engine. Scratch plugin installation checks are separate from optimizer CLI qualification.
