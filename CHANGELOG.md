@@ -1,6 +1,18 @@
 # Changelog
 
-## Unreleased: native Linux meter correction
+## 29 November 2026 ADDAX documentation
+
+- Introduce ADDAX on the default branch with links to the native optimizer
+  development preview and GitHub Sponsors, retaining Ethan Rogers' attribution
+  and the inherited Codex on Crack documentation.
+- Extend the engineering case study with the applied computer science methods,
+  timing validation, representative baseline qualification and scoped live
+  evidence. Preserve incomplete and failed experiments as separate records.
+- Document the inherited CLI context budget and whole-file coverage limitation.
+  Explicit CLI budgeting, coverage reporting and further subscription integration
+  remain roadmap work; no new runtime or authentication route is enabled here.
+
+## 29 November 2026 native Linux meter preview
 
 - Observe owned child exit through Linux PIDFD readiness and monotonic deadlines
   instead of timed-wait polling. Keep the five-field envelope and bounded tails.
