@@ -18,11 +18,11 @@ sys.path.append(str(_engine_root))
 from addax_optimizer.admission import verify
 from addax_optimizer.optimizer_sandbox import RootlessSandbox
 from addax_optimizer.ports import git_command
+from addax_optimizer.context_coverage import diagnose
 
 try:
     config = json.loads(sys.stdin.buffer.readline(4_000_001))
     engine = verify()
-    sandbox = RootlessSandbox(config['image_id'], Path(config['oracle']), config['cpus'], config['owner'], config['evaluator']['oracle_sha256']).doctor()
     repo = Path(config['repo']).resolve(strict=True)
     def git(*args):
         cp = git_command(['git', '-C', str(repo), *args], capture_output=True, text=True, timeout=30)
@@ -33,7 +33,12 @@ try:
     code, head = git('rev-parse', '--verify', 'HEAD^{commit}')
     status_code, status = git('status', '--porcelain=v1', '--ignore-submodules=all')
     source = code == status_code == 0 and head == config['base_commit'] and not status
-    result = {'ready': engine['ready'] and sandbox['ready'] and source, 'engine': engine, 'sandbox': sandbox,
+    context = diagnose(repo, config.get('context_seeds', config.get('context_required_sources', [])), config.get('context_budget_chars',800000), config.get('context_required_sources'))
+    try:
+        sandbox = RootlessSandbox(config['image_id'], Path(config['oracle']), config['cpus'], config['owner'], config['evaluator']['oracle_sha256']).doctor()
+    except Exception as exc:
+        sandbox = {'ready':False,'reason':type(exc).__name__}
+    result = {'ready': engine['ready'] and sandbox['ready'] and source and context['ready'], 'context': context, 'engine': engine, 'sandbox': sandbox,
               'source': {'matches': source, 'head': head if code == 0 else None, 'dirty': bool(status)}, 'provider_calls': 0}
 except Exception as exc:
     result = {'ready': False, 'reason': type(exc).__name__, 'provider_calls': 0}
