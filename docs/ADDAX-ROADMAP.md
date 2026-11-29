@@ -22,7 +22,13 @@ archive/ancestry/Pareto, compiler genetic search and alternating A/B bootstrap.
 components. Its clean port uses the copyright owner's current MIT authorization;
 the earlier private handoff itself granted no public license. Original-derived
 conformance and a synthetic sandboxed project exercise the port. Real-provider
-quality, representative gains and commercial parity remain unproven.
+quality, representative gains and commercial parity remain unproven. The
+[29 November development preview](https://github.com/addisand/ADDAX/releases/tag/addax-ignition-2026.11.29)
+includes the corrected Linux exit-event timer. An independent download matched
+all 276 source files in that preview to its accepted inventory. The original
+28 November preview and evidence remain unchanged. The
+[engineering case study](ENGINEERING-CASE-STUDY.md) distinguishes synthetic
+results, qualified real-project baselines and incomplete generation attempts.
 
 The following sections define the target design. The native-boundary guide
 identifies the implemented subset and its limits; the research directions below
@@ -110,7 +116,8 @@ SDK-caused skips, mocks and readiness metadata are not release acceptance. See
 
 These are research directions, not implemented ADDAX extensions or a substitute
 for validating the recovered engine. Primary-source review on 28 November 2026
-identified useful acceptance patterns:
+identified useful acceptance patterns. A further primary-source scan on
+29 November retained these priorities:
 
 - [OpenEvolve releases](https://github.com/algorithmicsuperintelligence/openevolve/releases):
   investigate its Codex app-server subscription backend, failure-trace and model
@@ -128,6 +135,29 @@ Any adoption requires pinned provenance/license review, an explicit hypothesis,
 isolated measurements and lead acceptance. No third-party engine code, new live
 provider or representative C++ profile is included by citing these sources.
 
+The next input-policy increment should expose an explicit CLI context budget and
+report required-file coverage before dispatch. Qualification found that a small
+whole-file budget can omit the production implementation while admitting smaller
+headers and tests. The current CLI inherits the original 800,000-character
+default; the separately tested component API accepts explicit budgets. A proposed
+doctor check must distinguish characters, framed request bytes and measured
+tokens, reject missing required source, and bind the actual serialized request.
+This CLI enhancement is planned, not shipped in the preview.
+
+For public subscription access, investigate the official
+[Sign in with ChatGPT integration](https://developers.openai.com/siwc/token-sharing-open-source)
+and its [preview limitations](https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations).
+Qualify consent, actual model access, permissions, usage and cancellation before
+enabling it. Local output reservations do not establish a hard provider token
+cap. No credential extraction, new authentication route or API fallback is
+activated by this roadmap.
+
+Further experiments should compare bounded edit and critic context against the
+unchanged recovered operators, record distinct parallel proposal parameters and
+detect duplicate proposals. Trace retained failures and useful ancestors. These
+are explicit research hypotheses rather than implemented capabilities or
+performance promises.
+
 ## Implemented boundary and next qualification
 
 The current bundle includes the recovered package, source admission, typed
@@ -138,3 +168,17 @@ warmups, paired measurements and retained ancestry. All model replies in that
 workflow are explicit local protocol fixtures. Promotion remains a lead decision.
 Keep live-provider canaries, panel integration, cross-process recovery and any
 profile-justified native kernels as separately reviewed increments.
+
+Separate live evidence includes local ADDZGPT work and an OpenAI native-host
+critique component. The two real-project baselines qualified on 29 November;
+their first large-context generation attempts timed out without candidates.
+These results do not qualify every provider or demonstrate a representative
+project improvement. Live Claude verification remains explicitly deferred.
+
+A later source-complete cJSON request produced one candidate that passed the
+pinned tests. An actual native OpenAI critique rated it weak and identified a
+possible ownership-compatibility difference. Separate measurement completed
+31 search pairs and 31 hidden-workload pairs with no new AI requests. The hidden
+point estimate was about 0.66 percent less elapsed time, below the predeclared
+1 percent practical acceptance gate. No candidate was promoted. See the case
+study for confidence intervals, admission limits and retained failures.
