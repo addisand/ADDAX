@@ -137,6 +137,20 @@ what repository content may be shared with each provider.
 
 ## Verification and practical limits
 
+The current project CLI inherits the recovered generator's 800,000-character
+context budget; it does not expose a context-budget field. The component APIs
+accept an explicit budget. Characters, serialized request bytes and measured
+tokens are different quantities. A small whole-file budget can omit a large
+required implementation while including smaller headers or tests. Verify that
+required production files and their local dependency closure are present before
+using a reduced budget. Explicit CLI budgeting and coverage reporting are
+planned in the [roadmap](../docs/ADDAX-ROADMAP.md).
+
+The [engineering case study](../docs/ENGINEERING-CASE-STUDY.md) records separate
+real-project baseline and live-route evidence. A protocol fixture, a completed
+proposal or a passing correctness test alone does not demonstrate a project
+speedup. Live Claude verification remains deferred in the owner's qualification.
+
 ```sh
 python3 -B engine/build_manifest.py
 python3 -B -I -S engine/run_tests.py
