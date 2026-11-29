@@ -137,16 +137,65 @@ what repository content may be shared with each provider.
 
 ## Verification and practical limits
 
-The current project CLI inherits the recovered generator's 800,000-character
-context budget; it does not expose a context-budget field. The component APIs
-accept an explicit budget. Characters, serialized request bytes and measured
-tokens are different quantities. A small whole-file budget can omit a large
-required implementation while including smaller headers or tests. Verify that
-required production files and their local dependency closure are present before
-using a reduced budget. Explicit CLI budgeting and coverage reporting are
-planned in the [roadmap](../docs/ADDAX-ROADMAP.md).
+`contextBudgetChars` is an optional native JSON-plan/API field, default `800000`,
+with integer bounds `1..800000`. The CLI also accepts `--context-budget-chars N`;
+a conflicting explicit JSON value rejects rather than silently overrides.
+Omitted and explicit `800000` normalize identically. The effective budget, source/
+seed requirements and packing seeds bind the private archive; use fresh state
+for this admitted port, preserving older state/results rather than rebinding them.
 
-The [engineering case study](../docs/ENGINEERING-CASE-STUDY.md) records separate
+```sh
+node engine/addax.mjs doctor --config /path/to/private-plan.json --context-budget-chars 100000
+```
+
+The original whole-file packer, ordering, dependency closure and valid prompt
+remain unchanged. Native admission requires complete content of the explicit
+source and seeds plus the original resolver's LOCAL dependency closure, including
+on the materialized first-parent workspace immediately before each provider ask
+and parser retry. Selected headers, tests, path/function mentions or forged file
+markers cannot stand in for an omitted implementation. Missing/oversized sources,
+unsafe paths, source changes or non-UTF8 required content reject before provider
+dispatch. No replacement decoding or automatic truncation claims coverage.
+
+Doctor reports bounded relative required/selected/missing paths, counts, source
+identities, required-budget lower bound, actual packed block characters and
+joined-context Unicode/UTF8 sizes without printing source or credentials. It
+remains useful with missing credentials/sandbox, while those readiness gates
+still fail closed. Its baseline preview never grants future runtime admission;
+parents can change content and dependencies. The original static regex graph
+does not prove external/system, unresolved-import, preprocessor or build-system
+resolution. A required-budget lower bound alone does not guarantee that the
+original greedy ordering selects every required file; inspect actual admission.
+
+For ordinary generation, budget characters mean Python Unicode codepoints in
+original file blocks (the legacy `selected_bytes` name counts characters).
+Original universal-newline text semantics are retained and raw file identities
+are checked; invalid UTF8 is rejected, not silently discarded. Joined blocks
+add separator characters. UTF8 bytes, framed prompt bytes, serialized wire bytes,
+route input limits and measured model tokens are independent quantities. Doctor
+cannot fabricate a future parent UUID, actual wire request, tokenization or TTFT.
+For two pinned offline source checks, complete cJSON required 96,847 block chars /
+96,848 joined chars and xxHash 279,655 /279,656; these are source-specific evidence,
+not portable defaults or live performance claims.
+
+Crossover preserves its original direct-source prompt. Each materialized parent
+and base must actually supply the required local source closure. A multi-file
+closure missing from that prompt fails `crossover_context_incomplete`; increasing
+the budget cannot insert absent dependencies. There is no silent augmentation or
+fallback. Crossover's budget applies to aggregate supplied parent/base source
+strings plus original parent separators, not separately per parent. Framing is
+reported separately. A later source-complete crossover protocol needs explicit
+review. Ordinary pipeline rejection retains normal private attempt evidence and
+cannot claim optimization success.
+
+Eligible source paths are checked before original graph/packer reads; captured
+file reads use no-follow directory/file descriptors and exact identities.
+Re-reading before asks detects cooperative source changes. This is not an atomic
+cross-file filesystem snapshot or an OS lock against arbitrary external writers;
+there remains a narrow check-to-dispatch race. Use owned isolated worktrees and
+cooperative writer leases; untrusted concurrent modification is not qualified.
+
+The dated [engineering case study](../docs/ENGINEERING-CASE-STUDY.md) records separate
 real-project baseline and live-route evidence. A protocol fixture, a completed
 proposal or a passing correctness test alone does not demonstrate a project
 speedup. Live Claude verification remains deferred in the owner's qualification.
@@ -154,7 +203,7 @@ speedup. Live Claude verification remains deferred in the owner's qualification.
 ```sh
 python3 -B engine/build_manifest.py
 python3 -B -I -S engine/run_tests.py
-node --test engine/tests/controls.test.mjs
+node --test engine/tests/controls.test.mjs engine/tests/context.test.mjs
 ```
 
 The original-derived golden tests cover seeded compiler genomes and full
