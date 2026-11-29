@@ -135,14 +135,21 @@ Any adoption requires pinned provenance/license review, an explicit hypothesis,
 isolated measurements and lead acceptance. No third-party engine code, new live
 provider or representative C++ profile is included by citing these sources.
 
-The next input-policy increment should expose an explicit CLI context budget and
-report required-file coverage before dispatch. Qualification found that a small
-whole-file budget can omit the production implementation while admitting smaller
-headers and tests. The current CLI inherits the original 800,000-character
-default; the separately tested component API accepts explicit budgets. A proposed
-doctor check must distinguish characters, framed request bytes and measured
-tokens, reject missing required source, and bind the actual serialized request.
-This CLI enhancement is planned, not shipped in the preview.
+The native input-policy increment now exposes optional `contextBudgetChars`
+(default `800000`, bounds `1..800000`) and an equivalent explicit CLI flag. Bounded
+credential-free doctor reporting and runtime coverage admission reject omitted
+source/seed/local-closure files before dispatch, including after first-parent
+materialization. Original packing and valid prompts remain the reference; small
+budgets cannot silently substitute headers/tests for implementations. Unicode
+characters, joined UTF8, framed/wire bytes and actual model tokens remain distinct.
+This is control/conformance qualification, not a new performance/quality result.
+
+The original direct-source crossover remains guard-only: required multi-file
+content absent from that prompt rejects with an actionable diagnostic. The
+aggregate parent/base source budget is checked across the request. Source-complete
+crossover augmentation and richer dependency/preprocessor resolution remain
+separate reviewed work, not implicit fallbacks. See the native engine README for
+state migration, bounded diagnostics and cooperative-filesystem race limits.
 
 For public subscription access, investigate the official
 [Sign in with ChatGPT integration](https://developers.openai.com/siwc/token-sharing-open-source)
