@@ -9,7 +9,7 @@
     "node": ">=24.15.0"
   },
   "scripts": {
-    "test": "node --test tests/*.test.mjs plugins/codex-on-crack/skills/crack/viewer/test/*.test.mjs panel/test/*.test.mjs engine/tests/controls.test.mjs",
+    "test": "node --test tests/*.test.mjs plugins/codex-on-crack/skills/crack/viewer/test/*.test.mjs panel/test/*.test.mjs engine/tests/controls.test.mjs engine/tests/context.test.mjs",
     "test:engine": "/usr/bin/python3 -B -I -S engine/run_tests.py",
     "addax": "node engine/addax.mjs",
     "release:check": "node scripts/release.mjs --check",
