@@ -9,7 +9,7 @@ import sys
 import uuid
 import time
 from .ports import Runtime, bind, digest
-from .context_coverage import ContextCoverageError, budget, required_paths
+from .context_coverage import ContextCoverageError, budget, required_paths, read_source
 from .optimizer_sandbox import RootlessSandbox
 from . import evo_goal, evo_optimizer, program_llm_mutator, program_optimizer, program_compare, compiler_autotune, evo_triad
 
@@ -87,9 +87,10 @@ def run(config, operation, args):
                 result = compiler_autotune.evolve(repo_ref, args.get('population', 8), args.get('generations', 3), args.get('repeats', 5), args.get('seed', 68))
             elif operation == 'critic':
                 source = args['source']
+                rt.validate_edit(source)
                 goal = evo_goal.compile_goal(args['goal'])
                 after = evo_triad.candidate_source(repo_ref, source, args['candidate'])
-                result = evo_goal.critic(goal, (rt.repo/source).read_text(), after)
+                result = evo_goal.critic(goal, read_source(rt.repo, source), after)
             elif operation == 'history':
                 result = {'history': evo_optimizer.history(repo_ref), 'pareto': evo_optimizer.pareto(repo_ref)}
             else:
