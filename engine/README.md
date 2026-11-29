@@ -51,7 +51,9 @@ bundled; retain its own notices if independently supplied.
 ## Readiness and workflow
 
 Requirements: Node.js 24.15+, Linux with Python 3.11+, Git, and an operator-reviewed
-rootless Podman image containing a C toolchain, Python and taskset. Image selection
+rootless Podman image containing a C toolchain, Python and taskset. The dedicated
+single-thread runner also requires Linux PIDFD capability and allowed syscalls;
+see [timing, RSS and migration requirements](LINUX-METER.md). Image selection
 uses an exact immutable local image ID. There is no pull, installation, model-load
 or host-execution fallback. The qualified deployment image and storage are
 experiment evidence, not baked-in portable defaults.
