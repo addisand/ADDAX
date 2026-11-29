@@ -9,6 +9,7 @@ import sys
 import uuid
 import time
 from .ports import Runtime, bind, digest
+from .context_coverage import ContextCoverageError, budget, required_paths
 from .optimizer_sandbox import RootlessSandbox
 from . import evo_goal, evo_optimizer, program_llm_mutator, program_optimizer, program_compare, compiler_autotune, evo_triad
 
@@ -51,11 +52,17 @@ def run(config, operation, args):
     if not verify()['ready']:
         raise RuntimeError('engine provenance/port admission unavailable')
     required = {'state', 'repo', 'worktrees', 'base_commit', 'evaluator', 'allowed_paths', 'oracle', 'image_id', 'cpus', 'owner', 'roles'}
-    if set(config) != required:
+    optional = {'context_budget_chars', 'context_required_sources', 'context_seeds'}
+    if not required.issubset(config) or set(config) - required - optional:
         raise ValueError('strict host runtime configuration required')
+    if set(config) & optional and not optional.issubset(config):
+        raise ValueError('complete native context policy required')
     sandbox = RootlessSandbox(config['image_id'], Path(config['oracle']), config['cpus'], config['owner'], config['evaluator']['oracle_sha256'])
     rt = Runtime(Path(config['state']), Path(config['repo']), Path(config['worktrees']), config['base_commit'], config['evaluator'],
-                 tuple(config['allowed_paths']), sandbox, StdioProvider(), config['roles'])
+                 tuple(config['allowed_paths']), sandbox, StdioProvider(), config['roles'],
+                 context_budget_chars=budget(config.get('context_budget_chars', args.get('budget_chars', 800000) if operation == 'generate' else 800000)),
+                 context_required_sources=required_paths(config.get('context_required_sources', [])),
+                 context_seeds=required_paths(config.get('context_seeds', args.get('seeds', []) if operation == 'generate' else [])))
     repo_ref = str(rt.repo)
     started_ns = time.time_ns()
     try:
@@ -65,7 +72,11 @@ def run(config, operation, args):
             if operation == 'baseline':
                 result = evo_optimizer.create_baseline(repo_ref)
             elif operation == 'generate':
-                result = program_llm_mutator.generate(repo_ref, args['goal'], args['seeds'], args.get('budget_chars', 800000), args.get('parents'))
+                if required_paths(args['seeds']) != rt.context_seeds:
+                    raise ValueError('generation seeds differ from host policy')
+                if args.get('budget_chars', rt.context_budget_chars) != rt.context_budget_chars:
+                    raise ValueError('generation budget differs from host policy')
+                result = program_llm_mutator.generate(repo_ref, args['goal'], args['seeds'], rt.context_budget_chars, args.get('parents'))
             elif operation == 'crossover':
                 result = evo_triad.crossover(repo_ref, args['source'], args['parents'], args['goal'])
             elif operation == 'evaluate':
@@ -101,7 +112,9 @@ def run(config, operation, args):
                       'pid': os.getpid(), 'started_ns': str(started_ns), 'finished_ns': str(time.time_ns()),
                       'evaluator_sha256': rt.evaluator_hash, 'provider_evidence': rt.provider_history,
                       'status': 'draining' if cleanup_error else 'interrupted' if sys.exc_info()[0] else 'completed',
-                      'result': locals().get('result'), 'exception': sys.exc_info()[0].__name__ if sys.exc_info()[0] else None}
+                      'result': locals().get('result'), 'exception': sys.exc_info()[0].__name__ if sys.exc_info()[0] else None,
+                      'context_coverage': rt.context_reports,
+                      'context_rejection': sys.exc_info()[1].diagnostic if isinstance(sys.exc_info()[1], ContextCoverageError) else None}
             try:
                 with (rt.state/'attempts'/(config['owner']+'.json')).open('x') as f:
                     json.dump(record, f, sort_keys=True, allow_nan=False)
