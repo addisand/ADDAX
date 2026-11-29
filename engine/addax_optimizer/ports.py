@@ -46,10 +46,18 @@ class Runtime:
     sandbox: object
     provider: object | None = None
     roles: dict = field(default_factory=dict)
+    context_budget_chars: int = 800000
+    context_required_sources: tuple[str, ...] = ()
+    context_seeds: tuple[str, ...] = ()
+    context_reports: list = field(default_factory=list)
     provider_history: list = field(default_factory=list)
     owned_worktrees: dict = field(default_factory=dict)
 
     def __post_init__(self):
+        from .context_coverage import budget, required_paths
+        self.context_budget_chars = budget(self.context_budget_chars)
+        self.context_required_sources = required_paths(self.context_required_sources)
+        self.context_seeds = required_paths(self.context_seeds)
         self.state = private_directory(self.state)
         self.worktrees = private_directory(self.worktrees)
         self.repo = Path(self.repo).resolve(strict=True)
@@ -71,6 +79,7 @@ class Runtime:
             private_directory(self.state / child)
         binding = {'repo_sha256': digest(str(self.repo)), 'base_commit': self.base_commit, 'evaluator_sha256': self.evaluator_hash,
                    'allowed_paths_sha256': digest(list(self.allowed_paths)),
+                   'context_budget_chars': self.context_budget_chars, 'context_required_sources': list(self.context_required_sources), 'context_seeds': list(self.context_seeds),
                    'sandbox_identity': self.sandbox.identity() if callable(getattr(self.sandbox, 'identity', None)) else {'fixture_port': type(self.sandbox).__name__},
                    'engine_port_manifest_sha256': digest((Path(__file__).resolve().parents[1]/'PORT_MANIFEST.sha256').read_bytes())}
         marker = self.state/'STATE_BINDING.json'
