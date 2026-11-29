@@ -16,13 +16,11 @@ def candidate_source(repo_ref, rel, cid, context_capture=False):
     wt = gitw.worktree_create(repo_ref, 'inspect-' + cid[:8])
     try:
         evo.apply_patch(Path(wt['worktree']), candidate_patch(cid))
-        text = (Path(wt['worktree']) / rel).read_text(encoding='utf-8')
         if context_capture:
             captured = coverage.direct(Path(wt['worktree']), rel, runtime().context_required_sources, runtime().context_budget_chars, 'crossover_context_incomplete')
-            if captured.texts[rel] != text: raise coverage.ContextCoverageError('context_source_changed')
             captured.check()
-            return text, captured
-        return text
+            return captured.texts[rel], captured
+        return coverage.read_source(Path(wt['worktree']), rel)
     finally:
         gitw.release(wt)
 
@@ -42,7 +40,8 @@ def merge_metrics(cid, extra):
         c.close()
 
 def evaluate_goal(repo_ref:str,rel:str,cid:str,goal_text:str,critic_model=None)->dict:
-    repo=gitw._repo(repo_ref); before=(repo/rel).read_text(encoding='utf-8'); after=candidate_source(repo_ref,rel,cid)
+    repo=gitw._repo(repo_ref); runtime().validate_edit(rel)
+    before=coverage.read_source(repo,rel); after=candidate_source(repo_ref,rel,cid)
     goal=goals.compile_goal(goal_text)
     det=goals.deterministic_score(goal,goals.source_metrics(after))
     crit=goals.critic(goal,before,after,critic_model)
@@ -68,10 +67,11 @@ def crossover(repo_ref:str,rel:str,parent_ids:list[str],goal_text:str)->dict:
                  '\n\n--- PARENT ---\n'.join(variants))
     # use temporary source mutation prompt through the normal generator, but ancestry records genetic parents
     runtime().validate_edit(rel)
-    repo=gitw._repo(repo_ref); src=(repo/rel).read_text(encoding='utf-8')
+    repo=gitw._repo(repo_ref)
+    base_capture=coverage.direct(repo,rel,runtime().context_required_sources,runtime().context_budget_chars,'crossover_context_incomplete')
+    src=base_capture.texts[rel]
     prompt=("You are performing genetic crossover in an empirical software optimiser. "+instruction+
             "\nReturn only the complete replacement source file. ORIGINAL BASE:\n"+src)
-    base_capture=coverage.direct(repo,rel,runtime().context_required_sources,runtime().context_budget_chars,'crossover_context_incomplete')
     base_capture.check()
     report=coverage.direct_aggregate([c for _,c in contexts]+[base_capture],variants+[src],runtime().context_budget_chars,'\n\n--- PARENT ---\n'*(len(variants)-1))
     report.update({'parent_ids':parent_ids[:4],'base_commit':runtime().base_commit,'framed_prompt_chars':len(prompt),'framed_prompt_UTF8_bytes':len(prompt.encode())})
