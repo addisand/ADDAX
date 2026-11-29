@@ -190,6 +190,10 @@ cannot claim optimization success.
 
 Eligible source paths are checked before original graph/packer reads; captured
 file reads use no-follow directory/file descriptors and exact identities.
+Direct parent/base and critic text is also obtained through that confined read
+seam before content access, including an archive-tagged empty baseline patch.
+Ordinary critic reads retain their existing semantics; this does not introduce a
+new critic context budget.
 Re-reading before asks detects cooperative source changes. This is not an atomic
 cross-file filesystem snapshot or an OS lock against arbitrary external writers;
 there remains a narrow check-to-dispatch race. Use owned isolated worktrees and
