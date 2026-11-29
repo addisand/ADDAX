@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased: native Linux meter correction
+
+- Observe owned child exit through Linux PIDFD readiness and monotonic deadlines
+  instead of timed-wait polling. Keep the five-field envelope and bounded tails.
+- Preserve ownership across pending-stop and reap races; fail closed on missing
+  capability or uncertain settlement, with portable deterministic regressions.
+- Document timing/RSS limits and require fresh measurement state for the new
+  admitted runner/port identity. Previous results remain historical evidence.
+
 ## Unreleased: launch preparation
 
 - Explain the transition from Astra Flash Orchestrator and add a scoped upgrade guide.
