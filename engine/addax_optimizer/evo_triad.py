@@ -4,18 +4,25 @@ import json, subprocess, tempfile
 from pathlib import Path
 from . import evo_optimizer as evo, git_workbench as gitw, evo_llm_mutator as mut, evo_goal as goals
 from .ports import runtime
+from . import context_coverage as coverage
 
 def candidate_patch(cid):
     return evo.candidate_patch(gitw._id(runtime().repo), cid)
 
 
-def candidate_source(repo_ref, rel, cid):
+def candidate_source(repo_ref, rel, cid, context_capture=False):
     repo = gitw._repo(repo_ref)
     runtime().validate_edit(rel)
     wt = gitw.worktree_create(repo_ref, 'inspect-' + cid[:8])
     try:
         evo.apply_patch(Path(wt['worktree']), candidate_patch(cid))
-        return (Path(wt['worktree']) / rel).read_text(encoding='utf-8')
+        text = (Path(wt['worktree']) / rel).read_text(encoding='utf-8')
+        if context_capture:
+            captured = coverage.direct(Path(wt['worktree']), rel, runtime().context_required_sources, runtime().context_budget_chars, 'crossover_context_incomplete')
+            if captured.texts[rel] != text: raise coverage.ContextCoverageError('context_source_changed')
+            captured.check()
+            return text, captured
+        return text
     finally:
         gitw.release(wt)
 
@@ -54,7 +61,8 @@ def generate(repo_ref:str,rel:str,goal_text:str,count:int=3)->list[dict]:
 
 def crossover(repo_ref:str,rel:str,parent_ids:list[str],goal_text:str)->dict:
     if len(parent_ids)<2: raise ValueError('crossover requires >=2 parents')
-    variants=[candidate_source(repo_ref,rel,c) for c in parent_ids[:4]]
+    contexts=[candidate_source(repo_ref,rel,c,context_capture=True) for c in parent_ids[:4]]
+    variants=[text for text,_ in contexts]
     instruction=("Combine the strongest ideas from these parent candidates into one new implementation for the goal: "+goal_text+
                  ". Preserve observable behavior and public interfaces. Do not concatenate blindly. PARENT VARIANTS:\n\n"+
                  '\n\n--- PARENT ---\n'.join(variants))
@@ -63,6 +71,11 @@ def crossover(repo_ref:str,rel:str,parent_ids:list[str],goal_text:str)->dict:
     repo=gitw._repo(repo_ref); src=(repo/rel).read_text(encoding='utf-8')
     prompt=("You are performing genetic crossover in an empirical software optimiser. "+instruction+
             "\nReturn only the complete replacement source file. ORIGINAL BASE:\n"+src)
+    base_capture=coverage.direct(repo,rel,runtime().context_required_sources,runtime().context_budget_chars,'crossover_context_incomplete')
+    base_capture.check()
+    report=coverage.direct_aggregate([c for _,c in contexts]+[base_capture],variants+[src],runtime().context_budget_chars,'\n\n--- PARENT ---\n'*(len(variants)-1))
+    report.update({'parent_ids':parent_ids[:4],'base_commit':runtime().base_commit,'framed_prompt_chars':len(prompt),'framed_prompt_UTF8_bytes':len(prompt.encode())})
+    runtime().context_reports.append(report)
     replacement=mut.ask(prompt)
     wt=gitw.worktree_create(repo_ref,'cross'); p=Path(wt['worktree'])
     try:
