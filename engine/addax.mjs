@@ -4,16 +4,23 @@ import fs from 'node:fs';
 import { parseArgs } from 'node:util';
 import { ProjectOptimizer } from './controller.mjs';
 
-const USAGE = 'Usage: node engine/addax.mjs <doctor|optimise-project> --config <private-plan.json>';
+const USAGE = 'Usage: node engine/addax.mjs <doctor|optimise-project> --config <private-plan.json> [--context-budget-chars <1..800000>]' ;
 
 try {
-  const { values, positionals } = parseArgs({ options: { config: { type: 'string' }, help: { type: 'boolean' } }, allowPositionals: true });
+  const { values, positionals } = parseArgs({ options: { config: { type: 'string' }, 'context-budget-chars': { type: 'string' }, help: { type: 'boolean' } }, allowPositionals: true });
   if (values.help) { process.stdout.write(USAGE + '\n'); }
   else {
     if (positionals.length !== 1 || !['doctor', 'optimise-project'].includes(positionals[0]) || !values.config) throw new Error('usage');
     const stat = fs.lstatSync(values.config);
     if (!stat.isFile() || stat.isSymbolicLink() || stat.size > 4_000_000) throw new Error('invalid-plan-file');
     const config = JSON.parse(fs.readFileSync(values.config, 'utf8'));
+    if (values['context-budget-chars'] !== undefined) {
+      const text = values['context-budget-chars'];
+      if (!/^[1-9][0-9]*$/.test(text) || !Number.isSafeInteger(Number(text)) || Number(text) > 800000) throw Object.assign(new Error(), { code: 'invalid_context_budget' });
+      const limit = Number(text);
+      if (config.contextBudgetChars !== undefined && config.contextBudgetChars !== limit) throw Object.assign(new Error(), { code: 'context_budget_conflict' });
+      config.contextBudgetChars = limit;
+    }
     const optimizer = new ProjectOptimizer(config);
     const controller = new AbortController();
     const abort = () => controller.abort(); process.once('SIGINT', abort); process.once('SIGTERM', abort);
