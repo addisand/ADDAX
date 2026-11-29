@@ -2,8 +2,8 @@
 
 ADDAX is a public development fork of **Codex on Crack**, created by Ethan Rogers.
 The original attribution and MIT license are retained. Existing plugin names,
-versions and installation commands below still belong to the inherited package;
-this checkout is not a released ADDAX optimizer.
+versions and installation commands below still belong to the inherited package.
+The native optimizer is available as a [development preview](https://github.com/addisand/ADDAX/releases/tag/addax-ignition-2026.11.29).
 
 The recovered composite Darwin–Gödel optimizer is now a native
 [Python package and opt-in CLI](engine/README.md), with original-derived
@@ -11,10 +11,10 @@ conformance checks, explicit Claude/OpenAI/Qwen executor bindings, bounded Pytho
 process parallelism and isolated evaluation. A synthetic C project exercises the
 whole workflow against a frozen external oracle. The mixed-provider proof uses
 local protocol fixtures; live model quality, representative gains and commercial
-parity remain unproven. No live route is activated by installation.
+parity remain unproven. Live Claude verification remains deferred. No live route is activated by installation.
 See the [product contract and roadmap](docs/ADDAX-ROADMAP.md). Read the
 [engineering case study](docs/ENGINEERING-CASE-STUDY.md) for the methods, architecture
-and evidence at core qualification.
+and evidence, including timing validation and representative baseline qualification.
 
 Available in this foundation: an [offline-first upstream check](docs/UPSTREAM.md)
 and [public funding information](docs/FUNDING.md). The repository's Sponsor link
