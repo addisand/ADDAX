@@ -4,6 +4,7 @@ import hashlib, json, subprocess, uuid
 from pathlib import Path
 from . import evo_optimizer as evo, git_workbench as gitw
 from .ports import runtime
+from . import context_coverage as coverage
 
 def clean_code(text:str)->str:
     t=text.strip()
@@ -25,9 +26,12 @@ def generate(repo_ref:str,rel:str,instruction:str,parents=None)->dict:
         target=(wt/rel).resolve()
         if not target.is_relative_to(wt) or not target.is_file(): raise ValueError('worktree target unavailable')
         original=target.read_text(encoding='utf-8')
+        captured=coverage.direct(wt,rel,runtime().context_required_sources,runtime().context_budget_chars,'direct_context_incomplete')
         prompt=("You are generating ONE candidate for an empirical software optimiser. Preserve observable behaviour and public interfaces. "
                 "Do not disable tests, benchmarks, validation, logging or error handling. Do not add network/file/process access unless already required. "
                 f"Optimization objective: {instruction}\nReturn only the complete replacement source file, no Markdown.\n\nSOURCE:\n{original}")
+        captured.check()
+        runtime().context_reports.append(coverage.direct_aggregate([captured],[original],runtime().context_budget_chars))
         target.write_text(ask(prompt),encoding='utf-8')
         cp=gitw.command(['git','-C',str(wt),'diff','--binary','--',rel],text=True,capture_output=True,timeout=60)
         patch=cp.stdout
