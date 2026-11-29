@@ -16,7 +16,7 @@ let activeEngine = null;
 
 export function validateConfig(raw) {
   keys(raw, ['schema', 'repo', 'sourceCommit', 'state', 'worktrees', 'oracle', 'evaluator', 'allowedPaths', 'sandbox', 'routes', 'roles',
-    'goal', 'seeds', 'source', 'candidates', 'repeats', 'compareRepeats', 'maxConcurrent', 'providerCallsAuthorized', 'compiler']);
+    'goal', 'seeds', 'source', 'candidates', 'repeats', 'compareRepeats', 'maxConcurrent', 'providerCallsAuthorized', 'compiler', 'contextBudgetChars']);
   if (raw.schema !== 1 || raw.providerCallsAuthorized !== true || typeof raw.goal !== 'string' || raw.goal.length < 1 || raw.goal.length > 500) fail('invalid_engine_plan');
   for (const name of ['repo', 'state', 'worktrees', 'oracle']) if (typeof raw[name] !== 'string' || !path.isAbsolute(raw[name]) || path.parse(raw[name]).root === raw[name]) fail('explicit_engine_paths_required');
   if (!/^[a-f0-9]{40,64}$/.test(raw.sourceCommit ?? '') || !Array.isArray(raw.allowedPaths) || !raw.allowedPaths.length
@@ -24,6 +24,8 @@ export function validateConfig(raw) {
   for (const value of [...raw.allowedPaths, ...raw.seeds, raw.source]) {
     if (typeof value !== 'string' || !value || path.isAbsolute(value) || value.split('/').includes('..') || /[\x00-\x1f\\]/.test(value)) fail('invalid_source_scope');
   }
+  const contextBudgetChars = integer(raw.contextBudgetChars === undefined ? 800000 : raw.contextBudgetChars, 1, 800000);
+  integer(raw.seeds.length, 0, 64);
   keys(raw.sandbox, ['imageId', 'cpus']);
   if (!/^(?:sha256:)?[a-f0-9]{64}$/.test(raw.sandbox.imageId ?? '') || !Array.isArray(raw.sandbox.cpus) || !raw.sandbox.cpus.length || raw.sandbox.cpus.length > 4) fail('invalid_sandbox_binding');
   raw.sandbox.cpus.forEach(n => integer(n, 0, 65535));
@@ -41,7 +43,7 @@ export function validateConfig(raw) {
     const resolved = path.resolve(value);
     if (resolved === os.homedir() || [repo, oracle, ROOT].some(root => resolved === root || resolved.startsWith(root + path.sep))) fail('unsafe_state_location');
   }
-  return snapshot({ ...raw, repo, oracle });
+  return snapshot({ ...raw, contextBudgetChars, repo, oracle });
 }
 
 async function readOnlyDoctor(config) {
@@ -90,7 +92,7 @@ export class ProjectOptimizer {
     const c = this.#config;
     return { state: c.state, repo: c.repo, worktrees: path.join(jobRoot, 'worktrees'), base_commit: c.sourceCommit,
       evaluator: c.evaluator, allowed_paths: c.allowedPaths, oracle: c.oracle, image_id: c.sandbox.imageId,
-      cpus: c.sandbox.cpus, owner: 'job-' + randomUUID(), roles: { coder: this.role(coder), critic: this.role(c.roles.critic) } };
+      cpus: c.sandbox.cpus, context_budget_chars: c.contextBudgetChars, context_seeds: c.seeds, context_required_sources: [...new Set([c.source, ...c.seeds])].sort(), owner: 'job-' + randomUUID(), roles: { coder: this.role(coder), critic: this.role(c.roles.critic) } };
   }
   async doctor() {
     const admission = verifyEngine();
@@ -173,7 +175,7 @@ export class ProjectOptimizer {
       const baselineEval = await stage([{ id: 'baseline-evaluation', operation: 'evaluate', args: { candidate: baseline, repeats: c.repeats }, benchmark: true }]);
       if (resultOf(baselineEval.records[0])?.status !== 'succeeded') throw new Error('baseline-gate-failed');
       const generated = await stage(Array.from({ length: c.candidates }, (_, i) => ({ id: 'generate-' + i, operation: 'generate',
-        route: c.roles.generators[i % c.roles.generators.length], args: { goal: c.goal, seeds: c.seeds, parents: [baseline] } })));
+        route: c.roles.generators[i % c.roles.generators.length], args: { goal: c.goal, seeds: c.seeds, budget_chars: c.contextBudgetChars, parents: [baseline] } })));
       for (const record of generated.records) { const result = resultOf(record); if (result?.candidate_id) candidates.push(result.candidate_id); }
       const evaluated = candidates.length ? await stage(candidates.map((id, i) => ({ id: 'evaluate-' + i, operation: 'evaluate', args: { candidate: id, repeats: c.repeats }, benchmark: true }))) : { records: [] };
       const valid = evaluated.records.filter(r => resultOf(r)?.status === 'succeeded').map(r => resultOf(r).candidate_id);
