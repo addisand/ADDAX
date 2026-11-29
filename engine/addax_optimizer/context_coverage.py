@@ -72,22 +72,34 @@ def _preflight(repo):
         raise ContextCoverageError('context_source_unsafe') from None
 
 
-def _read(repo, rel, strict=True):
+def _read(repo, rel, strict=True, max_bytes=MAX_CAPTURE_BYTES):
     """No-follow source capture; original universal-newline text semantics."""
     try:
         with _source_fd(repo, rel) as fd:
             before = os.fstat(fd)
-            if before.st_size > MAX_CAPTURE_BYTES:
+            if max_bytes is not None and before.st_size > max_bytes:
                 raise ContextCoverageError('context_source_capture_bound_exceeded')
-            with os.fdopen(os.dup(fd), 'rb') as stream: raw = stream.read(MAX_CAPTURE_BYTES + 1)
+            with os.fdopen(os.dup(fd), 'rb') as stream: raw = stream.read(max_bytes + 1 if max_bytes is not None else -1)
             after = os.fstat(fd); identity = (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)
-            if len(raw) > MAX_CAPTURE_BYTES or identity != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns):
+            if (max_bytes is not None and len(raw) > max_bytes) or identity != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns):
                 raise ContextCoverageError('context_source_changed')
             try: text = raw.decode('utf8', errors='strict').replace('\r\n', '\n').replace('\r', '\n')
             except UnicodeError: raise ContextCoverageError('context_required_source_not_UTF8') from None
             return text, (*identity, hashlib.sha256(raw).hexdigest())
     except OSError:
         raise ContextCoverageError('context_source_unavailable') from None
+
+
+def read_source(repo, rel):
+    """Confined original direct-source read, without imposing a critic budget.
+
+    Keep original strict UTF8/universal-newline behavior. Host callers validate
+    the edit scope before invoking this seam; no source follows a symlink.
+    """
+    repo = Path(repo).absolute()
+    if any(p.is_symlink() for p in [repo, *repo.parents]) or not repo.is_dir():
+        raise ContextCoverageError('context_source_unsafe')
+    return _read(repo, rel, max_bytes=None)[0]
 
 
 def _bounded(paths):
