@@ -4,6 +4,7 @@ import hashlib, json, re, subprocess, uuid
 from pathlib import Path
 from . import evo_optimizer as evo, git_workbench as gitw, repo_context as rc
 from .ports import runtime
+from . import context_coverage as coverage
 
 PROTECTED_PREFIXES=('.git/','.github/','.officelinux/','tests/','test/')
 
@@ -45,6 +46,9 @@ def apply_edits(wt:Path,edits:list[dict])->list[str]:
 
 def generate(repo_ref:str,goal:str,seeds:list[str],budget_chars:int=800000,parents=None)->dict:
  repo=gitw._repo(repo_ref); rid=gitw._id(repo)
+ coverage.budget(budget_chars)
+ if runtime().context_required_sources and (budget_chars != runtime().context_budget_chars or coverage.required_paths(seeds) != runtime().context_seeds):
+  raise coverage.ContextCoverageError('context_host_policy_mismatch')
  if not isinstance(goal,str) or not 1<=len(goal)<=1000: raise ValueError('goal length')
  parent_ids=list(parents or [])[:4]
  parent_text=[]
@@ -59,7 +63,9 @@ def generate(repo_ref:str,goal:str,seeds:list[str],budget_chars:int=800000,paren
    base_parent=(runtime().state/'candidates')/rid/str(parent_ids[0])/'candidate.patch'
    if not base_parent.is_file(): raise ValueError('primary parent patch unavailable')
    evo.apply_patch(wt,base_parent)
-  pack=rc.pack_path(wt,seeds,budget_chars,rid)
+  effective_required=runtime().context_required_sources or tuple(seeds)
+  captured=coverage.packed(wt,seeds,budget_chars,effective_required,rid)
+  pack=captured.pack
   prompt=("You are generating ONE whole-program optimisation descendant. Return strict JSON only as "
          "{\"edits\":[{\"path\":\"relative/file\",\"old\":\"exact existing block\",\"new\":\"replacement block\"}]}. "
          "Use small exact replacements, possibly across multiple production/build files. Never edit tests, benchmarks, .officelinux, validation/oracle code. "
@@ -68,12 +74,16 @@ def generate(repo_ref:str,goal:str,seeds:list[str],budget_chars:int=800000,paren
          f"GOAL: {goal}\nDEPENDENCY GRAPH:\n{json.dumps(pack['dependency_graph'],sort_keys=True)}\n"
          f"PARENT GENOMES (primary parent is materialized; other parents are inspiration only):\n{parents_blob}\n"
          f"WORKSPACE (~{pack['estimated_tokens']} estimated tokens):\n{pack['context']}")
+  runtime().context_reports.append(coverage.verify_prompt(captured,prompt))
   raw=ask(prompt)
   try: edits=parse_edits(raw)
   except Exception:
    bad=(runtime().state/'generated'); bad.mkdir(parents=True,exist_ok=True)
    (bad/f'invalid-program-{uuid.uuid4()}.txt').write_text(raw)
-   edits=parse_edits(ask(prompt+'\nSTRICT RETRY: JSON only. Every old block must be copied exactly from WORKSPACE.'))
+   suffix='\nSTRICT RETRY: JSON only. Every old block must be copied exactly from WORKSPACE.'
+   retry_prompt=prompt+suffix
+   runtime().context_reports.append(coverage.verify_prompt(captured,retry_prompt,suffix))
+   edits=parse_edits(ask(retry_prompt))
   changed=apply_edits(wt,edits)
   # Diff against the original repository base, so the stored child genome includes inherited parent changes.
   cp=gitw.command(['git','-C',str(wt),'diff','HEAD','--binary'],text=True,capture_output=True,timeout=60)
