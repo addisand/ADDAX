@@ -151,3 +151,9 @@ overlapping writers and model slots serialize, benchmarks exclude competing jobs
 failed dependencies block children, hashes remain immutable and a foreign child
 survives cancellation. Existing script/doc/test source trees select these files
 for distribution; explicit selector regression checks guard their inclusion.
+
+## Native context admission
+
+The full-distribution project API accepts optional `contextBudgetChars` (default `800000`, integer `1..800000`). It is host-owned configuration, serialized with source/seed requirements and bound into private state; providers cannot change it. Doctor computes bounded credential-free baseline coverage metadata but independent auth/sandbox/source gates still apply, and no worktree/state/provider action occurs. Runtime admission checks exact full required source/seed/resolved-local content after parent materialization and immediately before asks/retries. Original packer behavior remains unchanged where admission succeeds.
+
+Direct-source crossover is not silently converted into another prompt algorithm: it rejects missing required multi-file content and applies the budget to aggregate parent/base source context. Context characters, joined UTF8, framed/wire bytes and measured tokens have different scopes. See [engine documentation](../engine/README.md) for static graph, invalid-encoding, source-race and fresh-state limits. Historical qualification is dated evidence and is not rerun or relabelled by this feature.
