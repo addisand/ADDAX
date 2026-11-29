@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased: native context admission
+
+- Add optional native `contextBudgetChars` and explicit CLI flag, retaining the 800,000-character default and original packer. Bind budget/source/seed policy to state.
+- Report bounded source coverage in credential-free doctor diagnostics; recheck full required local source content on materialized runtime workspaces before provider requests/retries. Reject unsafe paths, invalid UTF8 and omitted implementations.
+- Preserve original direct-source crossover prompts with aggregate parent/base budget admission; reject unsupported missing multi-file context without augmentation or fallback. Historical case-study results remain unchanged.
+
 ## 29 November 2026 ADDAX documentation
 
 - Introduce ADDAX on the default branch with links to the native optimizer
