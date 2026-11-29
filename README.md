@@ -1,4 +1,14 @@
-# Codex on Crack
+# ADDAX
+
+ADDAX is Andrew Addison's public project-optimisation fork, built on Ethan Rogers' [Codex on Crack](https://github.com/ethanplusai/codex-on-crack). The original MIT licence and attribution are retained.
+
+The native composite evolutionary optimizer is available as a [development preview](https://github.com/addisand/ADDAX/releases/tag/addax-ignition-2026.11.29) on the [addax/ignition branch](https://github.com/addisand/ADDAX/tree/addax/ignition). It combines the recovered optimization engine with explicit OpenAI, Claude and Qwen-compatible routes, bounded Python process parallelism and isolated evaluation. Live Claude verification remains deferred; representative optimization gains and commercial parity remain unproven.
+
+Use the complete preview checkout or source archive and follow the [engine guide](https://github.com/addisand/ADDAX/blob/addax-ignition-2026.11.29/engine/README.md). Installing the inherited skills alone does not activate the native engine. Each user configures their own model access and experiment plan; installation does not activate a live route.
+
+[Support ADDAX development through GitHub Sponsors](https://github.com/sponsors/addisand).
+
+## Inherited Codex on Crack documentation
 
 **Run your models together. Keep the work in Codex.**
 
